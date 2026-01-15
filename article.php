@@ -4,7 +4,6 @@ include "koneksi.php";
 <div class="container">
     <div class="row mb-2">
         <div class="col-md-6">
-            <!-- Button tambah data -->
             <button type="button" class="btn btn-secondary mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
                 <i class="bi bi-plus-lg"></i> Tambah Article
             </button>
@@ -32,11 +31,10 @@ include "koneksi.php";
                     </tr>
                 </thead>
                 <tbody id="result">
-                    
-                </tbody>
+                    </tbody>
             </table>
         </div>
-        <!-- Modal Tambah Article -->
+        
         <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -44,25 +42,25 @@ include "koneksi.php";
                         <h1 class="modal-title fs-5" id="modalTambahLabel">Tambah Article</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                <form method="post" action="" enctype="multipart/form-data">   
-                <div class="modal-body">
-                        <div class="mb-3">
-    						<label for="judul" class="form-label">Judul</label>
-                            <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" required>
+                    <form method="post" action="" enctype="multipart/form-data">   
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="judul" class="form-label">Judul</label>
+                                <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="isi">Isi</label>
+                                <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="gambar" class="form-label">Gambar</label>
+                                <input type="file" class="form-control" name="gambar">
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="isi">Isi</label>
-                            <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required></textarea>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <input type="submit" value="simpan" name="simpan" class="btn btn-primary">
                         </div>
-                        <div class="mb-3">
-                            <label for="gambar" class="form-label">Gambar</label>
-                            <input type="file" class="form-control" name="gambar">
-                        </div>
-                        </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <input type="submit" value="simpan" name="simpan" class="btn btn-primary">
-                    </div>
                     </form> 
                 </div>
             </div>
@@ -83,14 +81,11 @@ include "koneksi.php";
             }
         });
     }
-
-    // load awal
     loadData();
 
-    // event pencarian
     $("#search").on("keyup", function() {
         let keyword = $(this).val();
-        alert(keyword);
+        
 
         if (keyword.length >= 3 || keyword.length === 0) {
             loadData(keyword);
@@ -101,7 +96,6 @@ include "koneksi.php";
 <?php
 include "upload_foto.php";
 
-//jika tombol simpan diklik
 if (isset($_POST['simpan'])) {
     $judul = $_POST['judul'];
     $isi = $_POST['isi'];
@@ -109,19 +103,13 @@ if (isset($_POST['simpan'])) {
     $username = $_SESSION['username'];
     $gambar = '';
     $nama_gambar = $_FILES['gambar']['name'];
-
-    //jika ada file baru yang dikirim  
+ 
     if ($nama_gambar != '') {
-        //panggil function upload_foto untuk cek detail file yg diupload user
-        //function ini memiliki keluaran sebuah array yang berisi status dan message
         $cek_upload = upload_foto($_FILES["gambar"]);
 
-        //cek status upload file hasilnya true/false
         if ($cek_upload['status']) {
-            //jika true maka message berisi nama file gambar
             $gambar = $cek_upload['message'];
         } else {
-            //jika true maka message berisi pesan error, tampilkan dalam alert
             echo "<script>
                 alert('" . $cek_upload['message'] . "');
                 document.location='admin.php?page=article';
@@ -130,16 +118,12 @@ if (isset($_POST['simpan'])) {
         }
     }
 
-    		//cek apakah ada id yang dikirimkan dari form
     if (isset($_POST['id'])) {
-        //jika ada id, lakukan update data dengan id tersebut
         $id = $_POST['id'];
 
         if ($nama_gambar == '') {
-            //jika tidak ganti gambar
             $gambar = $_POST['gambar_lama'];
         } else {
-            //jika ganti gambar, hapus gambar lama
             unlink("img/" . $_POST['gambar_lama']);
         }
 
@@ -155,13 +139,13 @@ if (isset($_POST['simpan'])) {
         $stmt->bind_param("sssssi", $judul, $isi, $gambar, $tanggal, $username, $id);
         $simpan = $stmt->execute();
     } else {
-		    //jika tidak ada id, lakukan insert data baru
         $stmt = $conn->prepare("INSERT INTO article (judul,isi,gambar,tanggal,username)
                                 VALUES (?,?,?,?,?)");
 
         $stmt->bind_param("sssss", $judul, $isi, $gambar, $tanggal, $username);
         $simpan = $stmt->execute();
     }
+
     if ($simpan) {
         echo "<script>
             alert('Simpan data sukses');
@@ -178,18 +162,15 @@ if (isset($_POST['simpan'])) {
     $conn->close();
 }
 
-//jika tombol hapus diklik
 if (isset($_POST['hapus'])) {
     $id = $_POST['id'];
     $gambar = $_POST['gambar'];
 
     if ($gambar != '') {
-        //hapus file gambar dari folder /img
         unlink("img/" . $gambar);
     }
 
     $stmt = $conn->prepare("DELETE FROM article WHERE id =?");
-
     $stmt->bind_param("i", $id);
     $hapus = $stmt->execute();
 
@@ -208,5 +189,4 @@ if (isset($_POST['hapus'])) {
     $stmt->close();
     $conn->close();
 }
- 
 ?>

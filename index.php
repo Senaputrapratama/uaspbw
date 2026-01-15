@@ -7,7 +7,7 @@ include "koneksi.php";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ice Cream House</title>
+    <title>Web Daily</title>
     <link rel="icon" href="img/l0go.png" />
     <link
       rel="stylesheet"
@@ -24,7 +24,7 @@ include "koneksi.php";
     <!-- nav begin -->
     <nav class="navbar navbar-expand-sm bg-body-tertiary sticky-top">
       <div class="container">
-        <a class="navbar-brand" href="#">Ice Cream House</a>
+        <a class="navbar-brand" href="#">Web Daily</a>
         <button
           class="navbar-toggler"
           type="button"
@@ -84,10 +84,10 @@ include "koneksi.php";
           <img src="img/banner1.png" class="img-fluid" width="400" />
           <div>
             <h1 class="fw-bold display-4">
-              Your Favorite Ice Cream, Every Day
+              LANGKAH KAKI YANG TERCATAT
             </h1>
             <h4 class="lead display-6">
-              Es krim segar dengan berbagai rasa favorit, dibuat untuk menemani hari manismu.
+             Lembar demi lembar digital ini adalah arsip emosi dan pelajaran, yang merangkai benang-benang hari kemarin menjadi kebijaksanaan hari ini.
             </h4>
             <h6>
               <span id="tanggal"></span>
@@ -136,40 +136,27 @@ include "koneksi.php";
     <!-- gallery begin -->
     <section id="gallery" class="text-center p-5 bg-info-subtle">
       <div class="container">
-        <h1 class="fw-bold display-4 pb-3">gallery</h1>
-        <div id="carouselExample" class="carousel slide">
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img src="img/article1.png" class="d-block w-100" alt="..." />
+        <h1 class="fw-bold display-4 pb-3">Gallery</h1>
+        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+          <?php
+          $sql = "SELECT * FROM gallery ORDER BY tanggal DESC";
+          $hasil = $conn->query($sql);
+          while ($row = $hasil->fetch_assoc()) {
+          ?>
+            <div class="col">
+              <div class="card h-100">
+                <img src="img/<?= $row['gambar'] ?>" class="card-img-top" style="height: 400px; object-fit: cover;" alt="Gallery Image" />
+                <div class="card-body">
+                   <h5 class="card-title"><?= $row['judul'] ?></h5>
+                   <p class="card-text text-secondary small">
+                      <?= $row['tanggal'] ?>
+                   </p>
+                </div>
+              </div>
             </div>
-            <div class="carousel-item">
-              <img src="img/article2.png" class="d-block w-100" alt="..." />
-            </div>
-            <div class="carousel-item">
-              <img src="img/article3.png" class="d-block w-100" alt="..." />
-            </div>
-            <div class="carousel-item">
-              <img src="img/article6.png" class="d-block w-100" alt="..." />
-            </div>
-          </div>
-          <button
-            class="carousel-control-prev"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="prev"
-          >
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
-          <button
-            class="carousel-control-next"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="next"
-          >
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
+          <?php
+          }
+          ?>
         </div>
       </div>
     </section>
@@ -280,14 +267,14 @@ include "koneksi.php";
         <div class="d-sm-flex align-items-center justify-content-center">
           <div class="p-3">
             <img
-              src="img/profil.jpeg"
+              src=""
               class="rounded-circle border shadow"
               width="300"
             />
           </div>
           <div class="p-md-5 text-sm-start">
-            <h3 class="lead">A11.2024.15774</h3>
-            <h1 class="fw-bold">M. KHAFIDZI</h1>
+            <h3 class="lead">A11.2024.16086</h3>
+            <h1 class="fw-bold">Ganesha Sena PP</h1>
             Program Studi Teknik Informatika<br />
             <a href="https://dinus.ac.id/" class="fw-bold text-decoration-none"
               >Universitas Dian Nuswantoro</a
@@ -310,7 +297,7 @@ include "koneksi.php";
           ><i class="bi bi-whatsapp h2 p-2"></i
         ></a>
       </div>
-      <div>M. KHAFIDZI &copy; 2025</div>
+      <div>Ganesha Sena Putra P &copy; 2025</div>
     </footer>
     <!-- footer end -->
 
